@@ -1,5 +1,5 @@
 // Subtle aerospace holographic opening animation engine.
-// Synchronizes with the existing SMIL logo animation in index.html, then traces
+// Synchronizes with the hero logo SVG animation, then traces
 // ONLY the exact outlines of buttons, text glyphs (no text boxes), inline icons,
 // and real section/navbar borders with restrained cyan-blue lighting.
 // Materializes the real UI cleanly, then gently grows and settles <dust-core>.
@@ -265,19 +265,24 @@ function shouldRunIntro() {
 	return true;
 }
 
-function resetHeroLogoSMIL(svg) {
-	if (!svg) return;
+function resetHeroLogoSMIL(logo) {
+	if (!logo) return;
+	const svg = logo.localName === "object" ? logo.contentDocument?.documentElement : logo;
 	try {
-		if (typeof svg.setCurrentTime === "function") {
+		if (typeof svg?.setCurrentTime === "function") {
 			svg.setCurrentTime(0);
 			if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
 			return;
 		}
 	} catch {
-		// Fall through to clone replacement
+		// Fall through to the reload fallback
 	}
-	const clone = svg.cloneNode(true);
-	svg.replaceWith(clone);
+	if (logo.localName === "object" && !logo.contentDocument) {
+		logo.addEventListener("load", () => resetHeroLogoSMIL(logo), { once: true });
+		return;
+	}
+	const clone = logo.cloneNode(true);
+	logo.replaceWith(clone);
 }
 
 // Restrained laser stroke: ultra-thin core + very soft cyan halo
@@ -352,7 +357,7 @@ function runIntro() {
 	void ROOT.offsetHeight;
 	requestAnimationFrame(() => ROOT.classList.remove("intro-instant"));
 
-	resetHeroLogoSMIL(document.querySelector(".hero-logo"));
+	resetHeroLogoSMIL(heroLogo);
 
 	if (dustCore && typeof dustCore.setIntroState === "function") {
 		dustCore.setIntroState({
