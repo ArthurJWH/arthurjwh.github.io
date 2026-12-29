@@ -1,3 +1,6 @@
+import "./dust-core.js";
+import { initIntro } from "./intro.js";
+
 (() => {
 	"use strict";
 
@@ -225,7 +228,7 @@
 					document.body.style.overflow = "";
 					thumbRef.focus();
 				},
-				{ once: true }
+				{ once: true },
 			);
 		};
 
@@ -244,6 +247,7 @@
 	}
 
 	document.addEventListener("DOMContentLoaded", () => {
+		initIntro();
 		initHamburgerNav();
 		initProjectsLayout();
 		initTabScrollFades();

@@ -46,16 +46,10 @@
         ============================================================ -->
 
 		<nav class="nav" id="nav">
-			<a class="nav-logo" href="../../index.html#hero">
-				<picture class="nav-picture">
-					<source
-						srcset="../../img/icon-500-dark-mode.png"
-						media="(prefers-color-scheme: dark)" />
-					<source
-						srcset="../../img/icon-500-light-mode.png"
-						media="(prefers-color-scheme: light)" />
-					<img src="../../img/icon-500-light-mode.png" alt="Icon" class="nav-img" />
-				</picture>
+			<a class="nav-logo" href="../../index.html#hero" aria-label="Arthur Hwang home">
+				<svg class="nav-img" viewBox="22 601 245 227" aria-hidden="true" focusable="false">
+					<use href="../../img/arthur-hwang-logo.svg#ah-full" fill="currentColor"></use>
+				</svg>
 			</a>
 			<ul class="nav-links" id="nav-links">
 				<li><a href="../../index.html#about">About</a></li>
@@ -688,6 +682,6 @@
 			</footer>
 		</div>
 
-		<script src="../../script.js" defer></script>
+		<script src="../../script.js" type="module"></script>
 	</body>
 </html>

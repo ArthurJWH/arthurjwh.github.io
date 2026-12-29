@@ -17,6 +17,7 @@
 	--accent-mid: #2b5ea7;
 	--accent-glow: rgba(43, 94, 167, 0.12);
 	--accent-tag: rgba(43, 94, 167, 0.09);
+	--hero-logo-color: var(--accent-mid);
 
 	/* Font */
 	--mono: "IBM Plex Mono", monospace;
@@ -265,26 +266,29 @@ summary {
 }
 
 .nav-logo {
-	height: 40px;
-	width: 40px;
+	display: grid;
+	place-items: center;
+	/* height: 40px; */
+	/* width: 40px; */
+	height: 80%;
+	aspect-ratio: 1;
 	border-radius: 50%;
-	align-content: center;
 	font-family: var(--mono);
 	font-size: 1rem;
 	font-weight: 500;
 	letter-spacing: 0.06em;
 	color: var(--accent-mid);
-	background-color: var(--accent-glow);
+	/* background-color: var(--accent-glow); */
+	border: 1px solid var(--accent-mid);
 	flex-shrink: 0;
 }
 
 .nav-logo .nav-img {
-	height: 30px;
-	width: 30px;
+	height: 70%;
+	width: 70%;
 	margin: 0;
 	padding: 0;
-	justify-self: center;
-	transform: translateX(-0.5px);
+	transform: translateY(-3px);
 }
 
 .nav-links {
@@ -337,7 +341,7 @@ summary {
 	transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 	.hamburger {
 		display: flex;
 	}
@@ -482,10 +486,20 @@ summary {
 
 .hero-content {
 	position: relative;
-	max-width: 680px;
+	width: 90%;
+	max-width: 1200px;
+}
+
+.hero-logo {
+	display: block;
+	width: 100%;
+	height: auto;
+	color: var(--hero-logo-color);
 }
 
 .hero-content p {
+	max-width: 680px;
+	margin-inline: auto;
 	text-align: center;
 }
 
@@ -880,20 +894,20 @@ summary {
 	margin-bottom: 0;
 }
 
-.projects-container.list-layout .project-card-logo .project-img.light{
+.projects-container.list-layout .project-card-logo .project-img.light {
 	display: block;
 }
 
-.projects-container.list-layout .project-card-logo .project-img.dark{
+.projects-container.list-layout .project-card-logo .project-img.dark {
 	display: none;
 }
 
 @media (prefers-color-scheme: dark) {
-	.projects-container.list-layout .project-card-logo .project-img.light{
+	.projects-container.list-layout .project-card-logo .project-img.light {
 		display: none;
 	}
 
-	.projects-container.list-layout .project-card-logo .project-img.dark{
+	.projects-container.list-layout .project-card-logo .project-img.dark {
 		display: block;
 	}
 }
@@ -1104,25 +1118,35 @@ figcaption {
     CONTACT
 ============================================================= */
 
+.section-contact {
+	isolation: isolate;
+	overflow: hidden;
+}
+
 .contact-layout {
+	position: relative;
+	z-index: 1;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: var(--space-xl);
-	align-items: start;
+	align-items: center;
+}
+
+.contact-text .section-title {
+	margin-bottom: var(--space-sm);
 }
 
 .contact-pitch {
 	color: var(--text-secondary);
 	font-size: 1rem;
 	line-height: 1.7;
-	max-width: 38ch;
+	max-width: 40ch;
 }
 
 .contact-links {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-sm);
-	padding-top: calc(var(--space-xl) + 0.5rem);
+	gap: var(--space-xs);
 }
 
 .contact-item {
@@ -1131,25 +1155,29 @@ figcaption {
 	gap: var(--space-sm);
 	font-size: 0.9rem;
 	color: var(--text-secondary);
-	padding: 0.75rem 1rem;
+	padding: var(--space-sm) var(--space-md);
 	border-radius: var(--radius-sm);
 	corner-shape: squircle;
 	border: 1px solid var(--border);
-	background: var(--surface);
-	transition: all var(--dur-fast);
+	background: color-mix(in srgb, var(--surface) 92%, transparent);
+	transition:
+		border-color var(--dur-fast) var(--ease),
+		color var(--dur-fast) var(--ease),
+		background-color var(--dur-fast) var(--ease),
+		transform var(--dur-fast) var(--ease);
 }
 
 .contact-item:hover {
 	border-color: var(--accent-mid);
 	color: var(--accent-mid);
-	background: var(--accent-tag);
+	background: var(--surface);
 	transform: translateX(4px);
 }
 
 .contact-icon {
 	font-family: var(--mono);
-	font-size: 0.85rem;
-	width: 24px;
+	font-size: 0.9rem;
+	width: 20px;
 	text-align: center;
 	color: var(--accent-mid);
 	flex-shrink: 0;
@@ -1159,10 +1187,6 @@ figcaption {
 	.contact-layout {
 		grid-template-columns: 1fr;
 		gap: var(--space-lg);
-	}
-
-	.contact-links {
-		padding-top: 1rem;
 	}
 }
 
@@ -1179,7 +1203,8 @@ figcaption {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	font-size: 0.78rem;
+	gap: var(--space-sm);
+	font-size: 0.8rem;
 	color: var(--text-muted);
 }
 
@@ -1191,7 +1216,7 @@ figcaption {
 @media (max-width: 800px) {
 	.footer-inner {
 		flex-direction: column;
-		gap: 0.4rem;
+		gap: var(--space-xs);
 		text-align: center;
 	}
 }
@@ -1236,6 +1261,158 @@ figcaption {
 }
 
 /* =============================================================
+    OPENING HOLOGRAPHIC INTRO
+============================================================= */
+
+html.intro-pending,
+html.intro-active {
+	overflow: hidden;
+}
+
+/* Pre-boot isolation: prevent any flash of navbar, buttons, or sections before intro.js runs */
+html.intro-pending .nav,
+html.intro-pending .hero-sub,
+html.intro-pending .hero-links,
+html.intro-pending .hero-scroll-hint-wrapper,
+html.intro-pending .section,
+html.intro-pending .footer {
+	opacity: 0;
+}
+
+html.intro-pending .hero::before,
+html.intro-active .hero::before {
+	opacity: 0;
+}
+
+html.intro-pending dust-core {
+	opacity: 0;
+}
+
+/* Active intro state: keep non-logo UI hidden until each element's laser trace finishes */
+html.intro-instant *,
+html.intro-instant *::before,
+html.intro-instant *::after {
+	transition: none !important;
+}
+
+html.intro-active .nav {
+	opacity: 0;
+}
+
+html.intro-active .nav[data-intro-revealed="1"] {
+	opacity: 1;
+	transition: opacity 520ms var(--ease);
+}
+
+html.intro-active .hero-sub,
+html.intro-active .hero-links .btn,
+html.intro-active .hero-scroll-hint,
+html.intro-active .nav-logo,
+html.intro-active .nav-links > li > a,
+html.intro-active .hamburger,
+html.intro-active #about .about-photo,
+html.intro-active #about .section-eyebrow,
+html.intro-active #about .section-title,
+html.intro-active #about .interest-tag {
+	opacity: 0;
+	filter: drop-shadow(0 0 4px rgba(43, 180, 238, 0.22));
+}
+
+html.intro-active [data-intro-revealed="1"] {
+	opacity: 1 !important;
+	filter: drop-shadow(0 0 0 rgba(43, 180, 238, 0)) !important;
+	transition:
+		opacity 480ms var(--ease),
+		filter 680ms var(--ease);
+}
+
+/* Pause bounce animation on scroll hint until materialized */
+html.intro-active .hero-scroll-hint {
+	animation-play-state: paused;
+}
+
+/* Hide below-the-fold sections briefly during the opening logo phase */
+html.intro-active .section:not(#about),
+html.intro-active .footer {
+	opacity: 0;
+}
+
+html.intro-active #about .about-photo:not([data-intro-revealed="1"]),
+html.intro-active #about .about-text p:not([data-intro-revealed="1"]) {
+	opacity: 0;
+}
+
+/* Full-viewport DPR-scaled laser border canvas & exact text-glyph SVG overlay */
+.intro-canvas,
+.intro-svg {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: 999;
+	pointer-events: none;
+}
+
+.intro-svg {
+	overflow: visible;
+}
+
+/* Whisper-quiet aerospace HUD skip control */
+.intro-skip {
+	position: fixed;
+	right: max(1.25rem, env(safe-area-inset-right));
+	bottom: max(1.25rem, env(safe-area-inset-bottom));
+	z-index: 1000;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.65rem;
+	font-family: var(--mono);
+	font-size: 0.66rem;
+	letter-spacing: 0.14em;
+	color: var(--text-muted);
+	background: color-mix(in srgb, var(--surface) 60%, transparent);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		opacity 260ms var(--ease),
+		color 180ms var(--ease),
+		border-color 180ms var(--ease);
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+	opacity: 1 !important;
+	color: var(--accent-mid);
+	border-color: var(--accent-mid);
+	outline: none;
+}
+
+.intro-skip kbd {
+	font-family: var(--mono);
+	font-size: 0.6rem;
+	padding: 0.05rem 0.3rem;
+	border: 1px solid var(--border);
+	border-radius: 2px;
+	opacity: 0.8;
+}
+
+@media (prefers-color-scheme: light) {
+	html.intro-active .hero-sub,
+	html.intro-active .hero-links .btn,
+	html.intro-active .hero-scroll-hint,
+	html.intro-active .nav-logo,
+	html.intro-active .nav-links > li > a,
+	html.intro-active .hamburger {
+		filter: drop-shadow(0 0 3px rgba(2, 132, 199, 0.16));
+	}
+}
+
+/* =============================================================
     REDUCED MOTION
 ============================================================= */
 
@@ -1249,5 +1426,11 @@ figcaption {
 
 	html {
 		scroll-behavior: auto;
+	}
+
+	.intro-canvas,
+	.intro-svg,
+	.intro-skip {
+		display: none !important;
 	}
 }
